@@ -3,6 +3,7 @@ import { hasLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/metadata";
 import PageHeader from "@/components/PageHeader";
+import ContactForm from "@/components/ContactForm";
 
 export async function generateMetadata({
   params,
@@ -12,15 +13,15 @@ export async function generateMetadata({
   return buildPageMetadata(locale, "Contact", "/contact");
 }
 
-// 頁面骨架：聯絡表單在 feat/contact-form 加入
+// 聯絡我們：聯絡表單（規格 §3）。送出邏輯在 ./actions.ts，資料寫入 Supabase。
 export default function ContactPage() {
   const t = useTranslations("Contact");
 
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
-      <div className="mx-auto w-full max-w-2xl px-6 py-8">
-        <p className="card p-10 text-center text-muted">{t("formComingSoon")}</p>
+      <div className="mx-auto w-full max-w-3xl px-6 pb-20">
+        <ContactForm />
       </div>
     </>
   );

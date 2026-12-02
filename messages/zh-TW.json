@@ -239,7 +239,58 @@
     "eyebrow": "Contact",
     "title": "聯絡我們",
     "intro": "告訴我們你的需求與目前遇到的問題，我們會盡快與你聯繫。",
-    "formComingSoon": "線上聯絡表單即將開放。"
+    "form": {
+      "required": "必填",
+      "optional": "選填",
+      "fields": {
+        "name": "姓名",
+        "company": "公司名稱",
+        "email": "Email",
+        "phone": "電話",
+        "inquiryType": "需求類型",
+        "budget": "預算範圍",
+        "message": "需求說明"
+      },
+      "selectPlaceholder": "請選擇",
+      "inquiryTypes": {
+        "development": "系統開發",
+        "cloud": "雲端與維運",
+        "consulting": "顧問諮詢",
+        "partnership": "合作提案",
+        "other": "其他"
+      },
+      "budgets": {
+        "undecided": "尚未確定",
+        "under_300k": "30 萬以下",
+        "300k_1m": "30～100 萬",
+        "over_1m": "100 萬以上"
+      },
+      "messageHint": "請簡單描述你的需求、目前遇到的問題或期望的時程（10～2000 字）。",
+      "privacyConsent": "我已閱讀並同意<link>隱私權政策</link>",
+      "opensInNewTab": "（在新分頁開啟）",
+      "honeypot": "請勿填寫此欄位",
+      "submit": "送出",
+      "submitting": "送出中…",
+      "errors": {
+        "summary": "送出前請先修正以下欄位：",
+        "name": "請輸入姓名（50 字以內）",
+        "company": "公司名稱請在 100 字以內",
+        "email": "請輸入有效的 Email",
+        "phone": "電話最多 20 字，只能包含數字、+、- 和空格",
+        "inquiryType": "請選擇需求類型",
+        "budget": "請從選項中選擇預算範圍",
+        "message": "需求說明需介於 10～2000 字",
+        "privacyConsent": "請勾選同意隱私權政策",
+        "invalid": "送出前請先修正標示的欄位。",
+        "rateLimited": "送出次數過多，請 10 分鐘後再試。你填寫的內容都還在。",
+        "server": "系統暫時無法送出，請稍後再試。你填寫的內容都還在。"
+      },
+      "success": {
+        "title": "已收到你的訊息",
+        "body": "謝謝你的聯絡，我們會盡快回覆。",
+        "backHome": "回到首頁"
+      }
+    }
   },
   "Privacy": {
     "meta": {

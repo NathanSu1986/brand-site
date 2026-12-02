@@ -23,3 +23,10 @@
 | 2026-12-02 | `/contact` 在 ④ 先做頁面骨架（標題與「表單即將開放」），表單在 ⑤ 加入 | 全站 CTA 都連到 `/contact`，避免 ④ 合併後 CTA 都是 404 | ④ 不做 `/contact`，等 ⑤ 一起上 |
 | 2026-12-02 | canonical / hreflang 的完整網址取自 `SITE_URL`，未設定時用 Vercel 的 `VERCEL_PROJECT_PRODUCTION_URL` | Preview 網址也會指向正式網域，避免搜尋引擎收錄 Preview；之後綁自訂網域只要設定 `SITE_URL` | 把網址寫死在程式碼裡 |
 | 2026-12-02 | 不使用實驗性的 `global-not-found`；不帶語系、且含「.」的不存在網址（例如 `/abc.txt`）顯示 Next.js 預設的英文 404 | 這類網址很少見；`global-not-found` 仍是實驗性功能，需開 experimental 旗標 | 開啟 `experimental.globalNotFound` 做一個品牌版全域 404 |
+| 2026-12-03 | 聯絡表單由 Server Action 在伺服器端用 service role 寫入；兩張資料表開啟 RLS 但不給訪客任何 policy，並撤銷 anon 的權限 | 訪客無法繞過網站直接寫入資料庫，honeypot、zod 驗證與次數限制都不會被跳過 | 開放 anon 的 insert policy（瀏覽器直接寫入，較難防灌水） |
+| 2026-12-03 | 次數限制與寫入留言放在同一個 Postgres 函式 `submit_contact_message` 內（交易 + advisory lock），只有 service role 能呼叫 | 同一 IP 同時送出多次也不會超過 3 次；兩個動作不會只成功一半 | 在程式裡先查次數再寫入（同時送出時可能超過限制） |
+| 2026-12-03 | 只存 IP 的 HMAC-SHA256 雜湊值（以 service role 金鑰為密鑰），送出紀錄超過 1 天自動刪除 | 減少保存的個資；更換金鑰只會讓次數限制重新計算 | 存原始 IP；或另設一個專用密鑰環境變數 |
+| 2026-12-03 | 只有 honeypot 被填寫時「假裝成功」，不寫入資料庫 | 不讓機器人知道被擋下 | 回傳錯誤訊息 |
+| 2026-12-03 | 「來源頁面」= 訪客進入聯絡頁前最後瀏覽的站內頁面，記在該分頁的 sessionStorage | 站內換頁不會更新 `document.referrer`，無法用它判斷；sessionStorage 關分頁即清除 | 每個 CTA 連結帶 `?from=` 參數（聯絡頁就不能是靜態頁） |
+| 2026-12-03 | 表單錯誤訊息由伺服器回傳欄位名稱，文字由前端依語系顯示；表單加 `noValidate`，統一由伺服器驗證 | 錯誤訊息全部走 messages/*.json，中英文一致；關掉 JavaScript 也能送出 | 用瀏覽器內建的驗證提示（文字依瀏覽器語言，不受網站語系控制） |
+| 2026-12-03 | 這個 branch 只用 `@supabase/supabase-js`；`@supabase/ssr` 在 feat/admin 需要登入狀態時再安裝 | 表單不需要 cookie 登入狀態；service role client 官方做法就是用 supabase-js | 現在就安裝 `@supabase/ssr` |
