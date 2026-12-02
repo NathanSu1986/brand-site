@@ -39,3 +39,10 @@
 | 2026-12-03 | 管理員通知信的 Reply-To 設為留言者的 Email；信中所有訪客輸入都經過 HTML 跳脫，主旨移除換行 | 管理員可直接回覆；避免訪客輸入被當成 HTML 或連結 | 不設 Reply-To，由管理員手動複製 Email |
 | 2026-12-03 | 訪客確認信只含姓名、追蹤碼、需求類型與送出時間，不附需求說明原文 | 避免有人填入他人 Email 與廣告文字，把表單當成代寄垃圾信的工具 | 附上完整留言內容 |
 | 2026-12-03 | 通知信中的後台連結為 `/admin/messages/<留言 id>`，頁面在 feat/admin 實作 | 先定好網址，⑦ 照這個路徑做 | 只連到 `/admin` 留言列表 |
+| 2026-12-03 | 後台用 Supabase Auth 的 Email + 密碼登入；管理員帳號由 Dashboard 建立，並列在 `admins` 資料表 | 不需要設定寄信或登入轉址網址；只有名單內的帳號看得到留言，就算有人註冊了帳號也沒有權限 | Magic link 登入（Supabase 內建寄信額度很低，且要設定轉址網址）；Google 登入 |
+| 2026-12-03 | 關閉 Supabase Auth 的公開註冊（Dashboard 設定） | 後台不開放註冊；搭配管理員名單形成兩道防線 | 保持開放註冊，只靠管理員名單 |
+| 2026-12-03 | 管理員判斷用 `is_admin()`（security definer）函式，RLS：管理員可讀取全部留言、只能修改 `status` 欄位；不能新增、刪除留言或修改訪客填寫的內容 | 權限檢查在資料庫層，就算網站程式有漏洞也無法越權；欄位層級權限防止竄改留言 | 後台改用 service role 讀寫（略過 RLS，程式出錯就會外洩） |
+| 2026-12-03 | 後台每個頁面與 Server Action 都呼叫 `requireAdmin()`（`getClaims()` 驗證登入 + `is_admin()`）；`proxy.ts` 只負責刷新登入狀態與把未登入者導向登入頁 | CLAUDE.md 資安鐵律 #4：權限檢查在伺服器端；官方文件說明伺服器端不可信任 `getSession()` | 只在 proxy 檢查（proxy 被繞過或設定錯誤時就沒有保護） |
+| 2026-12-03 | 後台在 `app/admin/`，有自己的根 layout（只做繁中、`noindex`），不經過 next-intl 語系導向 | CLAUDE.md §6：後台只做繁中 | 放在 `app/[locale]/admin`（後台網址會帶語系） |
+| 2026-12-03 | 後台使用新版 publishable 金鑰（`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`） | Supabase 官方文件改用 publishable / secret 金鑰，舊版 anon / service_role 金鑰預計 2027 年初停用 | 用舊版 anon 金鑰 |
+| 2026-12-03 | 處理狀態變更時，由資料庫 trigger 自動記錄 `status_updated_at` | 不依賴程式記得填；管理員也無法竄改這個時間 | 由程式在更新時一起寫入 |
