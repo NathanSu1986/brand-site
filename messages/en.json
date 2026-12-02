@@ -1,0 +1,65 @@
+{
+  "Metadata": {
+    "title": "ShuoShuo | Build your own website or service just by talking",
+    "description": "ShuoShuo turns what you say into a live website or service. No code required — it starts with a single sentence."
+  },
+  "Header": {
+    "brand": "ShuoShuo",
+    "logoMark": "說",
+    "nav": {
+      "how": "How it works",
+      "examples": "Examples",
+      "cta": "Get started"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "zh-TW": "中文",
+    "en": "English"
+  },
+  "Home": {
+    "hero": {
+      "badge": "No code. Just start with a sentence.",
+      "titleLine1": "Just say it,",
+      "titleLine2": "and build a website or service <accent>that's truly yours</accent>",
+      "subtitle": "You bring the idea, ShuoShuo builds it. From concept to launch is just one conversation away.",
+      "primaryCta": "Start for free",
+      "secondaryCta": "See how it works"
+    },
+    "steps": {
+      "title": "From words to a finished product in three steps",
+      "1": {
+        "title": "Describe your idea",
+        "body": "Explain what you want the way you'd tell a friend: who it's for and what it should do."
+      },
+      "2": {
+        "title": "Watch it take shape",
+        "body": "ShuoShuo turns your words into screens and features. Keep talking to change anything you like."
+      },
+      "3": {
+        "title": "Publish and share",
+        "body": "When you're happy, publish it, get your own link, and send it to friends or customers right away."
+      }
+    },
+    "examples": {
+      "title": "Try saying something like",
+      "1": "“Make a booking page for my café — we're closed on Mondays.”",
+      "2": "“I need an event sign-up form that closes automatically when it's full.”",
+      "3": "“Build a simple personal site to showcase my photography.”"
+    },
+    "cta": {
+      "title": "Got your next idea? Say it out loud.",
+      "body": "Start now and put your idea into words.",
+      "button": "Get started"
+    }
+  },
+  "Footer": {
+    "copyright": "© 2026 ShuoShuo",
+    "tagline": "Build your own website or service just by talking"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for may have been removed, or the URL may be incorrect.",
+    "home": "Back to home"
+  }
+}
