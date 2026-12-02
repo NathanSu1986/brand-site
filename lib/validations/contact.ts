@@ -12,7 +12,8 @@ export const inquiryTypes = [
 export const budgets = ["undecided", "under_300k", "300k_1m", "over_1m"] as const;
 
 // 空字串（選填欄位沒填）存成 null
-const emptyToNull = (v: string) => (v === "" ? null : v);
+const emptyToNull = <T extends string>(v: T) =>
+  (v === "" ? null : v) as Exclude<T, ""> | null;
 
 // 聯絡表單驗證（規格 §3）。只在伺服器端做最終判斷；瀏覽器上的 required 等屬性只是提早提示。
 export const contactSchema = z.object({
