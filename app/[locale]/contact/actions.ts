@@ -2,7 +2,9 @@
 
 import { createHmac, randomInt } from "node:crypto";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendContactNotifications } from "@/lib/email/contact-notify";
 import {
   contactFields,
   contactSchema,
@@ -119,6 +121,16 @@ export async function submitContact(
       return { status: "error", attempt, error: "rateLimited", values };
     }
     trackingCode = row.tracking_code;
+
+    // 規格 §4：先寫入資料庫（上面），再寄信。
+    // after()：回應訪客之後才在背景寄信，寄信慢或失敗都不影響訪客看到的結果。
+    const submission = {
+      id: row.id,
+      trackingCode: row.tracking_code,
+      createdAt: new Date(),
+      ...d,
+    };
+    after(() => sendContactNotifications(submission));
   } catch (err) {
     // log 不包含訪客填寫的個資
     console.error(

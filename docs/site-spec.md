@@ -22,7 +22,7 @@
 
 ### Phase 2（之後再做）
 - 案例詳細頁、部落格／技術文章（SEO）
-- 表單送出後自動寄確認信給訪客
+- 表單送出後自動寄確認信給訪客（含追蹤碼）：程式已在 MVP 完成但預設關閉，自訂網域在 Resend 驗證後開啟（`CONTACT_CONFIRMATION_ENABLED=true`）
 - Cloudflare Turnstile 防機器人驗證
 - 自訂網域
 
