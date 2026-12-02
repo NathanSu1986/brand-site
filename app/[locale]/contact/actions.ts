@@ -1,6 +1,6 @@
 "use server";
 
-import { createHmac } from "node:crypto";
+import { createHmac, randomInt } from "node:crypto";
 import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -18,6 +18,8 @@ export type ContactFormState = {
   fieldErrors?: Partial<Record<ContactField, true>>;
   // 失敗時回傳訪客填寫的內容，讓表單保留（規格 §3）
   values?: ContactValues;
+  // 成功時的追蹤碼，顯示給訪客
+  trackingCode?: string;
 };
 
 // 取得訪客 IP。Vercel 會自行設定 x-real-ip / x-forwarded-for，訪客無法偽造。
@@ -28,6 +30,24 @@ async function getClientIp() {
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "unknown"
   );
+}
+
+// honeypot 用的假追蹤碼：格式與真的相同，讓機器人看不出被擋下（真的追蹤碼由資料庫產生）
+function fakeTrackingCode() {
+  const alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei",
+    year: "2-digit",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(new Date())
+    .replaceAll("-", "");
+  const suffix = Array.from(
+    { length: 4 },
+    () => alphabet[randomInt(alphabet.length)],
+  ).join("");
+  return `SS-${date}-${suffix}`;
 }
 
 // 資料庫只存 IP 的雜湊值（HMAC-SHA256），不存原始 IP
@@ -49,7 +69,7 @@ export async function submitContact(
 
   // honeypot：訪客看不到這個欄位，有填寫就是機器人。假裝成功，不寫入資料庫。
   if (text("website") !== "") {
-    return { status: "success", attempt };
+    return { status: "success", attempt, trackingCode: fakeTrackingCode() };
   }
 
   const values = Object.fromEntries(
@@ -76,6 +96,7 @@ export async function submitContact(
   }
 
   const d = parsed.data;
+  let trackingCode: string;
   try {
     const supabase = createAdminClient();
     const { data, error } = await supabase.rpc("submit_contact_message", {
@@ -92,10 +113,12 @@ export async function submitContact(
     });
     if (error) throw error;
 
-    // 函式回傳 null 代表同一個 IP 10 分鐘內已送出 3 次
-    if (data === null) {
+    // 成功時回傳 1 筆（id、tracking_code）；0 筆代表同一個 IP 10 分鐘內已送出 3 次
+    const row = (data as { id: string; tracking_code: string }[] | null)?.[0];
+    if (!row) {
       return { status: "error", attempt, error: "rateLimited", values };
     }
+    trackingCode = row.tracking_code;
   } catch (err) {
     // log 不包含訪客填寫的個資
     console.error(
@@ -105,5 +128,5 @@ export async function submitContact(
     return { status: "error", attempt, error: "server", values };
   }
 
-  return { status: "success", attempt };
+  return { status: "success", attempt, trackingCode };
 }

@@ -288,7 +288,12 @@
       "success": {
         "title": "已收到你的訊息",
         "body": "謝謝你的聯絡，我們會盡快回覆。",
-        "backHome": "回到首頁"
+        "backHome": "回到首頁",
+        "trackingLabel": "追蹤碼",
+        "trackingHint": "請記下這組追蹤碼。之後與我們聯繫時提供這組號碼，可以更快找到你的留言。",
+        "copy": "複製",
+        "copied": "已複製",
+        "copiedAnnouncement": "追蹤碼已複製到剪貼簿"
       }
     }
   },

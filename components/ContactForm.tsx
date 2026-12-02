@@ -1,6 +1,12 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
@@ -29,6 +35,35 @@ function readLastPage() {
 
 const inputClass =
   "mt-2 block w-full rounded-lg border border-border bg-background/60 px-4 py-3 text-foreground focus-visible:border-accent aria-[invalid=true]:border-red-400";
+
+// 追蹤碼的「複製」按鈕
+function CopyButton({ text }: { text: string }) {
+  const t = useTranslations("Contact.form.success");
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // 瀏覽器不允許存取剪貼簿時略過，訪客仍可自行選取文字複製
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="rounded-full border border-border px-4 py-1.5 text-sm text-foreground transition-colors hover:border-accent"
+    >
+      {copied ? t("copied") : t("copy")}
+      <span aria-live="polite" className="sr-only">
+        {copied ? t("copiedAnnouncement") : ""}
+      </span>
+    </button>
+  );
+}
 
 // 聯絡表單（規格 §3）
 export default function ContactForm() {
@@ -60,6 +95,22 @@ export default function ContactForm() {
           {t("success.title")}
         </p>
         <p className="mt-3 text-muted">{t("success.body")}</p>
+        {state.trackingCode && (
+          <div className="mx-auto mt-8 max-w-sm rounded-xl border border-border bg-background/60 p-6">
+            <p className="font-mono text-xs tracking-widest text-accent uppercase">
+              {t("success.trackingLabel")}
+            </p>
+            <p className="mt-3 font-mono text-3xl font-semibold tracking-wider select-all">
+              {state.trackingCode}
+            </p>
+            <div className="mt-4">
+              <CopyButton text={state.trackingCode} />
+            </div>
+            <p className="mt-4 text-sm text-muted">
+              {t("success.trackingHint")}
+            </p>
+          </div>
+        )}
         <Link href="/" className="btn-secondary mt-8">
           {t("success.backHome")}
         </Link>

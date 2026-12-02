@@ -288,7 +288,12 @@
       "success": {
         "title": "Message received",
         "body": "Thanks for reaching out. We will get back to you soon.",
-        "backHome": "Back to home"
+        "backHome": "Back to home",
+        "trackingLabel": "Tracking code",
+        "trackingHint": "Please keep this code. Include it when you contact us so we can find your message faster.",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copiedAnnouncement": "Tracking code copied to clipboard"
       }
     }
   },
