@@ -12,6 +12,7 @@ import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
+import SourcePageTracker from "@/components/SourcePageTracker";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -72,6 +73,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer />
+          <SourcePageTracker />
         </NextIntlClientProvider>
       </body>
     </html>
