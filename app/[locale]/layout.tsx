@@ -12,6 +12,7 @@ import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 // 字體（規格 §6）：next/font 會在 build 時下載並自架，訪客不會連到 Google
@@ -43,8 +44,9 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
-    title: t("title"),
-    description: t("description"),
+    metadataBase: siteUrl,
+    title: { template: t("titleTemplate"), default: t("defaultTitle") },
+    description: t("defaultDescription"),
   };
 }
 

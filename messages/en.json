@@ -1,7 +1,9 @@
 {
   "Metadata": {
-    "title": "ShuoShuo | Build your own website or service just by talking",
-    "description": "ShuoShuo turns what you say into a live website or service. No code required — it starts with a single sentence."
+    "siteName": "ShuoShuo",
+    "titleTemplate": "%s | ShuoShuo",
+    "defaultTitle": "ShuoShuo | Custom Software Development & Cloud Services",
+    "defaultDescription": "ShuoShuo delivers custom software development, cloud architecture and operations, and digital transformation consulting. You define the need; we engineer the solution."
   },
   "Header": {
     "brand": "ShuoShuo",
@@ -11,6 +13,12 @@
     "menuClose": "Close menu",
     "cta": "Contact us",
     "skipToContent": "Skip to main content"
+  },
+  "Nav": {
+    "services": "Services",
+    "cases": "Case studies",
+    "about": "About",
+    "contact": "Contact"
   },
   "LocaleSwitcher": {
     "label": "Change language",
@@ -23,40 +31,258 @@
       "full": "English"
     }
   },
+  "Common": {
+    "learnMore": "Learn more",
+    "illustrative": "Illustrative",
+    "illustrativeNote": "The cases below are illustrative examples. Our full case studies are coming soon."
+  },
+  "CtaSection": {
+    "title": "Have an idea? Let's talk it through",
+    "body": "Tell us what you need and what's getting in the way. We'll get back to you shortly and work out the right approach together.",
+    "button": "Contact us"
+  },
   "Home": {
-    "hero": {
-      "badge": "No code. Just start with a sentence.",
-      "titleLine1": "Just say it,",
-      "titleLine2": "and build a website or service <accent>that's truly yours</accent>",
-      "subtitle": "You bring the idea, ShuoShuo builds it. From concept to launch is just one conversation away.",
-      "primaryCta": "Start for free",
-      "secondaryCta": "See how it works"
+    "meta": {
+      "title": "ShuoShuo | Custom Software Development & Cloud Services",
+      "description": "ShuoShuo delivers custom software development, cloud architecture and operations, and digital transformation consulting. You define the need; we engineer the solution."
     },
-    "steps": {
+    "hero": {
+      "eyebrow": "Software · Cloud · Digital transformation",
+      "title": "You define the need. <accent>We engineer the solution.</accent>",
+      "subtitle": "ShuoShuo is an IT services team specializing in custom software, cloud architecture, and digital transformation consulting. We help turn your ideas into systems that are stable, reliable, and easy to maintain.",
+      "primaryCta": "Contact us",
+      "secondaryCta": "Explore our services"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "What we do",
+      "intro": "From clarifying requirements to building and running your systems in the cloud, we're with you every step of the way.",
+      "more": "View all services"
+    },
+    "why": {
+      "eyebrow": "Why us",
+      "title": "Why ShuoShuo",
       "1": {
-        "title": "Describe your idea",
-        "body": "Explain what you want the way you'd tell a friend: who it's for and what it should do."
+        "title": "Clarity before code",
+        "body": "Before we build anything, we work with you to pin down goals and workflows, so you never pay for features you won't use."
       },
       "2": {
-        "title": "Watch it take shape",
-        "body": "ShuoShuo turns your words into screens and features. Keep talking to change anything you like."
+        "title": "Security from day one",
+        "body": "Access control, data protection, and backups are part of the design from the start, not patched on afterwards."
       },
       "3": {
-        "title": "Publish and share",
-        "body": "When you're happy, publish it, get your own link, and send it to friends or customers right away."
+        "title": "Transparent progress",
+        "body": "Every phase ends with something you can actually try, so you always know where the project stands."
       },
-      "title": "From words to a finished product in three steps"
+      "4": {
+        "title": "Support beyond launch",
+        "body": "Ongoing operations and improvements keep your system growing alongside your business."
+      }
     },
-    "examples": {
-      "1": "“Make a booking page for my café — we're closed on Mondays.”",
-      "2": "“I need an event sign-up form that closes automatically when it's full.”",
-      "3": "“Build a simple personal site to showcase my photography.”",
-      "title": "Try saying something like"
+    "process": {
+      "eyebrow": "Process",
+      "title": "How we work",
+      "1": {
+        "title": "Discovery",
+        "body": "We learn about your business, your pain points, and what you want to achieve."
+      },
+      "2": {
+        "title": "Planning & proposal",
+        "body": "We propose the architecture, scope, timeline, and pricing, and only start once you've signed off."
+      },
+      "3": {
+        "title": "Build & test",
+        "body": "We build in phases, deliver working versions you can try, and refine them based on your feedback."
+      },
+      "4": {
+        "title": "Launch & operate",
+        "body": "We go live, train your team, and keep operating and improving the system afterwards."
+      }
     },
-    "cta": {
-      "title": "Got your next idea? Say it out loud.",
-      "body": "Start now and put your idea into words.",
-      "button": "Get started"
+    "cases": {
+      "eyebrow": "Case studies",
+      "title": "Featured work",
+      "more": "View all case studies"
+    }
+  },
+  "Services": {
+    "meta": {
+      "title": "Services",
+      "description": "Custom software development, cloud architecture and operations, and digital transformation consulting: what ShuoShuo offers, when it helps, and what you get."
+    },
+    "eyebrow": "Services",
+    "title": "Services",
+    "intro": "Whether you're building a system from scratch, moving an existing service to the cloud, or not yet sure where to start, we can help.",
+    "scenariosTitle": "When it helps",
+    "deliverablesTitle": "What you get",
+    "items": {
+      "development": {
+        "title": "Custom software development",
+        "summary": "Websites, booking systems, and LINE LIFF apps built around the way your business actually works.",
+        "scenarios": {
+          "1": "Your workflows still run on spreadsheets or manual work",
+          "2": "You want customers to book, check, or order directly in LINE",
+          "3": "Your current website is outdated and hard to maintain or extend"
+        },
+        "deliverables": {
+          "1": "Requirements specification and UI design",
+          "2": "A production-ready website or app, with full source code",
+          "3": "An admin dashboard and user guide"
+        }
+      },
+      "cloud": {
+        "title": "Cloud architecture & operations",
+        "summary": "Stable, secure, scalable cloud architecture, with ongoing monitoring and operations.",
+        "scenarios": {
+          "1": "Your system goes down often or slows to a crawl at peak times",
+          "2": "You want to move off your own servers and into the cloud",
+          "3": "You lack backups, monitoring, or security safeguards"
+        },
+        "deliverables": {
+          "1": "Cloud architecture design document",
+          "2": "Deployment, backup, and monitoring setup",
+          "3": "Regular operations reports"
+        }
+      },
+      "consulting": {
+        "title": "Digital transformation consulting",
+        "summary": "We start by assessing where you are today, identify what's most worth digitizing, and build a roadmap you can act on.",
+        "scenarios": {
+          "1": "You know you need to go digital but aren't sure where to start",
+          "2": "You're comparing vendor proposals and want an independent view",
+          "3": "You don't have in-house tech staff to oversee projects"
+        },
+        "deliverables": {
+          "1": "Current-state assessment and requirements analysis",
+          "2": "A prioritized digital transformation roadmap",
+          "3": "Vendor evaluation and implementation recommendations"
+        }
+      }
+    }
+  },
+  "Cases": {
+    "meta": {
+      "title": "Case studies",
+      "description": "See how ShuoShuo helps clients across industries solve real problems with custom software and cloud services."
+    },
+    "eyebrow": "Case studies",
+    "title": "Case studies",
+    "intro": "Every project starts with a concrete problem. Here's how we help our clients solve them.",
+    "labels": {
+      "industry": "Industry",
+      "challenge": "Challenge",
+      "solution": "Solution",
+      "result": "Outcome"
+    },
+    "items": {
+      "restaurant": {
+        "industry": "Food & beverage",
+        "title": "Online reservations in LINE for a restaurant chain",
+        "challenge": "Reservations relied on phone calls and paper logs, leading to missed calls and double bookings at peak hours.",
+        "solution": "A LIFF-based booking system inside LINE, connected to an in-store management dashboard.",
+        "result": "Reservations moved fully online, and staff can see bookings for every time slot in real time."
+      },
+      "manufacturing": {
+        "industry": "Manufacturing",
+        "title": "Unified production and inventory data",
+        "challenge": "Production, inventory, and shipping data lived in separate spreadsheets, and consolidating them took hours.",
+        "solution": "A cloud-based management system that brings production, inventory, and shipping data together.",
+        "result": "Managers see operational data on a single screen in real time, with no more manual reporting."
+      },
+      "education": {
+        "industry": "Education & training",
+        "title": "Moving a registration system to the cloud",
+        "challenge": "An aging in-house server crashed under heavy traffic every registration season.",
+        "solution": "Migrated the registration system to the cloud with auto-scaling and monitoring.",
+        "result": "The system stays stable during registration peaks, and the team is alerted as soon as anything goes wrong."
+      }
+    }
+  },
+  "About": {
+    "meta": {
+      "title": "About",
+      "description": "Meet ShuoShuo: we believe great systems start with clearly defined needs."
+    },
+    "eyebrow": "About",
+    "title": "About ShuoShuo",
+    "intro": "We believe great systems start with clearly defined needs.",
+    "story": {
+      "title": "Our story",
+      "body1": "Our name, ShuoShuo, comes from the Chinese for \"talk it through,\" which is what we value most in every project: listening carefully and communicating clearly. Many systems fall short not because the technology isn't good enough, but because the requirements were never made clear in the first place.",
+      "body2": "That's why we put communication before code. From discovery and planning to development and operations, we explain every decision in plain language, so technology truly serves your business."
+    },
+    "mission": {
+      "title": "Our mission",
+      "body": "To help every organization solve real problems with the right technology."
+    },
+    "values": {
+      "title": "What we value",
+      "1": {
+        "title": "Clear communication",
+        "body": "No jargon for its own sake. Every decision comes with a clear reason."
+      },
+      "2": {
+        "title": "Pragmatic and reliable",
+        "body": "We choose the right technology, not the trendiest, with stability and security first."
+      },
+      "3": {
+        "title": "Long-term partnership",
+        "body": "Launch isn't the finish line. We grow with your system over time."
+      }
+    }
+  },
+  "Contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Tell ShuoShuo what you need, and we'll get back to you shortly."
+    },
+    "eyebrow": "Contact",
+    "title": "Contact us",
+    "intro": "Tell us what you need and what's getting in the way. We'll get back to you shortly.",
+    "formComingSoon": "Our online contact form is coming soon."
+  },
+  "Privacy": {
+    "meta": {
+      "title": "Privacy policy",
+      "description": "How the ShuoShuo website collects, uses, and protects your personal data, and your rights under Taiwan's Personal Data Protection Act."
+    },
+    "eyebrow": "Privacy",
+    "title": "Privacy policy",
+    "lastUpdated": "Last updated: December 2, 2026 (draft, pending legal review)",
+    "intro": "ShuoShuo [legal entity name to be confirmed] (\"we\" or \"us\") respects your privacy. This policy explains what personal data we collect through this website, how we use and protect it, and the rights you have.",
+    "sections": {
+      "purpose": {
+        "title": "1. Why we collect data",
+        "body": "To respond to inquiries you submit through our contact form, provide service information and quotes, and keep the website secure (for example, by preventing spam and abuse)."
+      },
+      "categories": {
+        "title": "2. What we collect",
+        "body": "Information you provide: your name, company name, email, phone number, inquiry type, budget range, and message. Information recorded automatically: submission time, language, the page you submitted from, and your IP address, which we use to prevent abuse."
+      },
+      "period": {
+        "title": "3. How long we keep it",
+        "body": "We keep your data for [retention period to be confirmed] from the time you submit the form, and delete it once that period ends or the purpose no longer applies. IP address records used to prevent abuse are kept only briefly [period to be confirmed]."
+      },
+      "usage": {
+        "title": "4. Where, by whom, and how it is used",
+        "body": "Your data is used only by our own staff for the purposes above. To run this website, we rely on cloud service providers to store and process data on our behalf, including website hosting (Vercel), database (Supabase), and email delivery (Resend). Your data may be stored outside Taiwan [actual regions to be confirmed]. We do not share your data with any other third party unless required by law."
+      },
+      "rights": {
+        "title": "5. Your rights",
+        "body": "Under Article 3 of Taiwan's Personal Data Protection Act, you may ask us to let you review or inquire about your personal data, provide a copy, supplement or correct it, stop collecting, processing, or using it, or delete it. Email us at [contact email to be confirmed] and we will respond within the statutory period."
+      },
+      "optional": {
+        "title": "6. If you choose not to provide data",
+        "body": "Providing personal data is entirely up to you. However, if required fields are left blank, we won't be able to respond to your inquiry."
+      },
+      "cookies": {
+        "title": "7. Cookies",
+        "body": "This website uses only essential cookies, such as one that remembers your language preference (NEXT_LOCALE). We do not use advertising or tracking cookies."
+      },
+      "changes": {
+        "title": "8. Changes to this policy",
+        "body": "We may update this policy to reflect changes in the law or our services. Any updates will be posted on this page."
+      }
     }
   },
   "Footer": {
@@ -71,11 +297,5 @@
     "title": "Page not found",
     "body": "The page you are looking for may have been removed, or the URL may be incorrect.",
     "home": "Back to home"
-  },
-  "Nav": {
-    "services": "Services",
-    "cases": "Case studies",
-    "about": "About",
-    "contact": "Contact"
   }
 }

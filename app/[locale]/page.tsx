@@ -1,83 +1,178 @@
-import { useTranslations } from "next-intl";
+import type { Metadata } from "next";
+import { hasLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/metadata";
+import { featuredCaseKeys, serviceKeys } from "@/lib/content";
+import SectionHeading from "@/components/SectionHeading";
+import ServiceIcon from "@/components/ServiceIcon";
+import CaseCard from "@/components/CaseCard";
+import CtaSection from "@/components/CtaSection";
 
-// 注意：首頁內容（區塊與文案）會在 feat/static-pages 依規格 §2 重做；
-// 這個 branch 只套用新的品牌外觀。
-const stepKeys = ["1", "2", "3"] as const;
-const exampleKeys = ["1", "2", "3"] as const;
+const whyKeys = ["1", "2", "3", "4"] as const;
+const processKeys = ["1", "2", "3", "4"] as const;
 
-export default function Home() {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return buildPageMetadata(locale, "Home", "/");
+}
+
+export default function HomePage() {
   const t = useTranslations("Home");
+  const tServices = useTranslations("Services");
+  const tCommon = useTranslations("Common");
 
   return (
     <>
-      <section className="mx-auto max-w-5xl px-6 pt-24 pb-24 text-center sm:pt-32">
+      {/* Hero */}
+      <section className="mx-auto max-w-5xl px-6 pt-24 pb-20 text-center sm:pt-32">
         <p className="mb-6 inline-block rounded-full border border-border bg-surface/60 px-4 py-1 font-mono text-xs tracking-wide text-accent motion-safe:animate-fade-up">
-          {t("hero.badge")}
+          {t("hero.eyebrow")}
         </p>
-        <h1 className="text-4xl leading-tight font-bold tracking-tight motion-safe:animate-fade-up sm:text-6xl">
-          {t("hero.titleLine1")}
-          <br />
-          {t.rich("hero.titleLine2", {
-            accent: (chunks) => <span className="text-gradient">{chunks}</span>,
+        <h1 className="mx-auto max-w-4xl text-4xl leading-tight font-bold tracking-tight motion-safe:animate-fade-up sm:text-6xl">
+          {t.rich("hero.title", {
+            accent: (chunks) => (
+              <span className="text-gradient block">{chunks}</span>
+            ),
           })}
         </h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg text-muted motion-safe:animate-fade-up">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted motion-safe:animate-fade-up">
           {t("hero.subtitle")}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 motion-safe:animate-fade-up sm:flex-row">
           <Link href="/contact" className="btn-primary">
             {t("hero.primaryCta")}
           </Link>
-          <a href="#how" className="btn-secondary">
+          <Link href="/services" className="btn-secondary">
             {t("hero.secondaryCta")}
-          </a>
+          </Link>
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-20">
-        <h2 className="text-center text-3xl font-bold">{t("steps.title")}</h2>
-        <ol className="mt-12 grid gap-6 sm:grid-cols-3">
-          {stepKeys.map((key) => (
-            <li key={key} className="card p-6">
-              <span className="font-mono text-sm text-accent">0{key}</span>
-              <h3 className="mt-3 text-xl font-semibold">
-                {t(`steps.${key}.title`)}
-              </h3>
-              <p className="mt-2 text-muted">{t(`steps.${key}.body`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="text-center text-3xl font-bold">{t("examples.title")}</h2>
-        <ul className="mx-auto mt-12 flex max-w-2xl flex-col gap-4">
-          {exampleKeys.map((key) => (
-            <li key={key} className="card rounded-bl-sm px-6 py-4 text-lg">
-              {t(`examples.${key}`)}
+      {/* 服務概覽 */}
+      <section
+        aria-labelledby="home-services"
+        className="mx-auto w-full max-w-6xl px-6 py-20"
+      >
+        <SectionHeading
+          id="home-services"
+          eyebrow={t("services.eyebrow")}
+          title={t("services.title")}
+          intro={t("services.intro")}
+        />
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          {serviceKeys.map((key) => (
+            <li key={key}>
+              <Link
+                href={`/services#${key}`}
+                className="card group flex h-full flex-col p-6"
+              >
+                <ServiceIcon id={key} />
+                <h3 className="mt-5 text-xl font-semibold">
+                  {tServices(`items.${key}.title`)}
+                </h3>
+                <p className="mt-3 flex-1 text-muted">
+                  {tServices(`items.${key}.summary`)}
+                </p>
+                <span className="mt-6 font-mono text-sm text-accent">
+                  {tCommon("learnMore")}{" "}
+                  <span
+                    aria-hidden
+                    className="inline-block transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-6 py-20">
-        <div className="card relative overflow-hidden px-8 py-16 text-center">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-primary/25 blur-3xl"
-          />
-          <h2 className="relative text-3xl font-bold sm:text-4xl">
-            {t("cta.title")}
-          </h2>
-          <p className="relative mx-auto mt-4 max-w-md text-muted">
-            {t("cta.body")}
-          </p>
-          <Link href="/contact" className="btn-primary relative mt-8">
-            {t("cta.button")}
+      {/* 為什麼選擇我們 */}
+      <section
+        aria-labelledby="home-why"
+        className="mx-auto w-full max-w-6xl px-6 py-20"
+      >
+        <SectionHeading
+          id="home-why"
+          eyebrow={t("why.eyebrow")}
+          title={t("why.title")}
+        />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+          {whyKeys.map((key) => (
+            <li key={key} className="card flex gap-4 p-6">
+              <span
+                aria-hidden
+                className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]"
+              />
+              <div>
+                <h3 className="text-lg font-semibold">
+                  {t(`why.${key}.title`)}
+                </h3>
+                <p className="mt-2 text-muted">{t(`why.${key}.body`)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 合作流程 */}
+      <section
+        aria-labelledby="home-process"
+        className="mx-auto w-full max-w-6xl px-6 py-20"
+      >
+        <SectionHeading
+          id="home-process"
+          eyebrow={t("process.eyebrow")}
+          title={t("process.title")}
+        />
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {processKeys.map((key) => (
+            <li key={key} className="card p-6">
+              <span className="font-mono text-3xl font-bold text-gradient">
+                0{key}
+              </span>
+              <h3 className="mt-4 text-lg font-semibold">
+                {t(`process.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm text-muted">
+                {t(`process.${key}.body`)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 精選案例（示意） */}
+      <section
+        aria-labelledby="home-cases"
+        className="mx-auto w-full max-w-6xl px-6 py-20"
+      >
+        <SectionHeading
+          id="home-cases"
+          eyebrow={t("cases.eyebrow")}
+          title={t("cases.title")}
+          intro={tCommon("illustrativeNote")}
+        />
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {featuredCaseKeys.map((key) => (
+            <li key={key}>
+              <CaseCard id={key} />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 text-center">
+          <Link href="/cases" className="btn-secondary">
+            {t("cases.more")}
           </Link>
         </div>
       </section>
+
+      <CtaSection />
     </>
   );
 }
