@@ -14,7 +14,7 @@ export default function LocaleSwitcher() {
     <div
       role="group"
       aria-label={t("label")}
-      className="flex items-center gap-1 rounded-full border border-border p-0.5 text-xs"
+      className="flex items-center gap-0.5 rounded-full border border-border p-0.5 font-mono text-xs"
     >
       {routing.locales.map((locale) => {
         const active = locale === current;
@@ -24,13 +24,14 @@ export default function LocaleSwitcher() {
             href={pathname}
             locale={locale}
             aria-current={active ? "true" : undefined}
-            className={`rounded-full px-2.5 py-1 ${
+            aria-label={t(`${locale}.full`)}
+            className={`rounded-full px-2.5 py-1 transition-colors ${
               active
-                ? "bg-foreground text-background"
+                ? "bg-surface text-accent"
                 : "text-muted hover:text-foreground"
             }`}
           >
-            {t(locale)}
+            {t(`${locale}.short`)}
           </Link>
         );
       })}

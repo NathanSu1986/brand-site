@@ -1,39 +1,164 @@
 @import "tailwindcss";
 
+/*
+ * 品牌視覺（docs/site-spec.md §6）：深色科技風，只有深色主題。
+ * 對比度（WCAG AA）實測，背景 #0B1220：
+ *   主要文字 15.9、次要文字 7.3、強調色 10.4、primary-soft 6.3 → 小字可用
+ *   主色 #6366F1 只有 4.19 → 不可用於一般大小的文字，只用於背景、光暈、邊框、大標題漸層
+ */
 :root {
-  --background: #fbfaf7;
-  --foreground: #1c1917;
-  --muted: #78716c;
-  --accent: #ea580c;
-  --surface: #ffffff;
-  --border: #e7e5e4;
+  --background: #0b1220;
+  --surface: #111a2e;
+  --border: #1e2a44;
+  --primary: #6366f1;
+  --primary-soft: #818cf8; /* 主色需要當小字時改用這個（對比 6.3） */
+  --accent: #22d3ee;
+  --foreground: #e6edf7;
+  --muted: #94a3b8;
+
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
   --color-surface: var(--surface);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans), "PingFang TC", "Microsoft JhengHei",
-    "Noto Sans TC", sans-serif;
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c0a09;
-    --foreground: #f5f5f4;
-    --muted: #a8a29e;
-    --accent: #fb923c;
-    --surface: #1c1917;
-    --border: #292524;
+  /* 英文用 Inter / Space Grotesk；中文字自動落到 Noto Sans TC */
+  --font-sans: var(--font-inter), var(--font-noto-tc), "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-noto-tc),
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* 細格線 + 上方低透明度光暈 */
+  background-image:
+    radial-gradient(
+      ellipse 60% 40% at 50% -5%,
+      rgb(99 102 241 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 85% 10%,
+      rgb(34 211 238 / 0.1),
+      transparent 70%
+    ),
+    linear-gradient(to right, rgb(30 42 68 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(30 42 68 / 0.45) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.45);
+}
+
+/* 鍵盤操作時清楚的焦點框 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--primary), var(--accent));
+  background-clip: text;
+  color: transparent;
+}
+
+/* 主要 CTA：漸層底 + 深色粗體大字（對比最低 4.19，符合 AA 大字 3:1 標準） */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-image: linear-gradient(90deg, var(--primary), var(--accent));
+  color: var(--background);
+  font-weight: 700;
+  font-size: 1.1875rem; /* 19px：AA「大字」門檻是 18.66px 粗體 */
+  line-height: 1.5rem;
+  padding: 0.75rem 1.75rem;
+  transition:
+    filter 150ms,
+    box-shadow 150ms;
+  &:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 24px rgb(34 211 238 / 0.35);
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-weight: 500;
+  padding: 0.75rem 1.75rem;
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+  &:hover {
+    border-color: var(--accent);
+    background-color: var(--surface);
+  }
+}
+
+/* 卡片：細邊框，hover 時邊框亮起強調色 */
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: rgb(17 26 46 / 0.8);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+  &:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgb(34 211 238 / 0.15),
+      0 8px 32px rgb(34 211 238 / 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

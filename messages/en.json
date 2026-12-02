@@ -5,17 +5,23 @@
   },
   "Header": {
     "brand": "ShuoShuo",
-    "logoMark": "說",
-    "nav": {
-      "how": "How it works",
-      "examples": "Examples",
-      "cta": "Get started"
-    }
+    "homeLabel": "ShuoShuo home",
+    "mainNav": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "cta": "Contact us",
+    "skipToContent": "Skip to main content"
   },
   "LocaleSwitcher": {
     "label": "Change language",
-    "zh-TW": "中文",
-    "en": "English"
+    "zh-TW": {
+      "short": "中",
+      "full": "繁體中文"
+    },
+    "en": {
+      "short": "EN",
+      "full": "English"
+    }
   },
   "Home": {
     "hero": {
@@ -27,7 +33,6 @@
       "secondaryCta": "See how it works"
     },
     "steps": {
-      "title": "From words to a finished product in three steps",
       "1": {
         "title": "Describe your idea",
         "body": "Explain what you want the way you'd tell a friend: who it's for and what it should do."
@@ -39,13 +44,14 @@
       "3": {
         "title": "Publish and share",
         "body": "When you're happy, publish it, get your own link, and send it to friends or customers right away."
-      }
+      },
+      "title": "From words to a finished product in three steps"
     },
     "examples": {
-      "title": "Try saying something like",
       "1": "“Make a booking page for my café — we're closed on Mondays.”",
       "2": "“I need an event sign-up form that closes automatically when it's full.”",
-      "3": "“Build a simple personal site to showcase my photography.”"
+      "3": "“Build a simple personal site to showcase my photography.”",
+      "title": "Try saying something like"
     },
     "cta": {
       "title": "Got your next idea? Say it out loud.",
@@ -54,12 +60,22 @@
     }
   },
   "Footer": {
-    "copyright": "© 2026 ShuoShuo",
-    "tagline": "Build your own website or service just by talking"
+    "tagline": "You define the need. We engineer the solution.",
+    "navTitle": "Explore",
+    "legalTitle": "Legal",
+    "privacy": "Privacy policy",
+    "copyright": "© 2026 ShuoShuo"
   },
   "NotFound": {
+    "code": "Error 404",
     "title": "Page not found",
-    "body": "The page you're looking for may have been removed, or the URL may be incorrect.",
+    "body": "The page you are looking for may have been removed, or the URL may be incorrect.",
     "home": "Back to home"
+  },
+  "Nav": {
+    "services": "Services",
+    "cases": "Case studies",
+    "about": "About",
+    "contact": "Contact"
   }
 }
