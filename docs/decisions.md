@@ -46,3 +46,13 @@
 | 2026-12-03 | 後台在 `app/admin/`，有自己的根 layout（只做繁中、`noindex`），不經過 next-intl 語系導向 | CLAUDE.md §6：後台只做繁中 | 放在 `app/[locale]/admin`（後台網址會帶語系） |
 | 2026-12-03 | 後台使用新版 publishable 金鑰（`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`） | Supabase 官方文件改用 publishable / secret 金鑰，舊版 anon / service_role 金鑰預計 2027 年初停用 | 用舊版 anon 金鑰 |
 | 2026-12-03 | 處理狀態變更時，由資料庫 trigger 自動記錄 `status_updated_at` | 不依賴程式記得填；管理員也無法竄改這個時間 | 由程式在更新時一起寫入 |
+| 2026-12-02 | 執行期套件與 Supabase CLI 版本固定（`package.json` 不用 `^`）；create-next-app 預設的型別與 lint 工具維持 `^` | 避免重新安裝時自動升級，造成「昨天還能 build、今天不行」 | 用 `^` 允許小版本自動升級 |
+| 2026-12-02 | 版權年份寫在 messages（`© 2026`），不在頁面用 `new Date()` | `cacheComponents` 開啟時，`new Date()` 會讓預先產生靜態頁的 build 失敗 | 把 Footer 包成動態區塊（多一次伺服器運算） |
+| 2026-12-03 | 字體設定集中在 `lib/fonts.ts`，官網與後台共用 | 後台有自己的根 layout，兩邊都需要相同字體 | 各自在 layout 裡設定 |
+| 2026-12-03 | `proxy.ts` 的 `matcher` 字串裡，「排除含 `.` 的路徑」那段在原始碼中必須是 `.*\\..*`（兩個反斜線）；修改 proxy 後檢查 `.next/server/functions-config-manifest.json` 的 `originalSource` | feat/admin 開發時曾少一個反斜線，`.` 變成「任意字元」，除了首頁以外所有網址都不經過 proxy，而 build 不會報錯；已在合併前修正 | — |
+| 2026-12-03 | `NEXT_PUBLIC_` 開頭的環境變數在 build 時就寫進程式；在 Vercel 新增或修改後必須 Redeploy | 只改設定不重新部署，網站仍會用舊值（或空值） | — |
+| 2026-12-03 | Supabase CLI：`login` 由 PM 在自己的終端機執行；`db push` 一律先 `--dry-run`；管理員名單用 `supabase db query --remote` 加入（資料變更，不是 schema 變更） | CLI 在 AI 助手的非互動環境無法開瀏覽器登入；dry-run 避免套用錯的檔案；不在 Dashboard 手動改 schema（CLAUDE.md §4） | 在 Dashboard 的 SQL Editor 手動執行 |
+| 2026-12-03 | 沒有 Docker，migration 套用前先用 PGlite（在 Node 裡執行的 Postgres）驗證 RLS 與函式；完整送出流程用模擬的 Supabase / Resend API 測試 | 在碰到正式資料庫前就能發現權限錯誤；測試不會真的寄信 | 安裝 Docker 跑 `supabase start` 本機環境 |
+| 2026-12-03 | 刪除 `.next` 之後，先跑 `npx next typegen` 再跑 `npx tsc --noEmit` | `PageProps`、`LayoutProps` 等型別由 Next.js 產生，沒有產生前 `tsc` 會報找不到型別 | — |
+| 2026-12-03 | 2027 年初之前，把 `SUPABASE_SERVICE_ROLE_KEY` 的值從舊版 service_role 金鑰換成新版 secret 金鑰（`sb_secret_`） | Supabase 預計 2027 年初停用舊版金鑰，屆時聯絡表單會無法送出；更換金鑰會讓送出次數限制重新計算（無其他影響） | 等停用通知再處理 |
+| 2026-12-03 | 把這個專案整理成獨立的 starter template（`nextjs-starter`），本專案保持不變 | 本專案是正式上線的網站，不能移除品牌內容；範本另開 repo、另起 git 歷史，不帶入品牌內容與個人資料 | 在本專案的 branch 上做範本 |
