@@ -14,4 +14,8 @@
 | 2026-12-02 | next-intl 4.16.2，語系從 `next/root-params` 讀取（不用舊的 `setRequestLocale`）；保留 `cacheComponents` | next-intl 官方部落格建議 Next 16.3+ 用 root params，並表示與 `cacheComponents` 整合較好；實測 build 通過、`/zh-TW`、`/en` 皆為靜態頁 | 用 `setRequestLocale`（官方標為 legacy）；或關閉 `cacheComponents` |
 | 2026-12-02 | 網址一律帶語系前綴（`localePrefix: 'always'`），`/` 依 cookie → 瀏覽器語言 → `zh-TW` 導向 | 符合規格 §5；hreflang 由 proxy 自動加在 HTTP `Link` header | `as-needed`：預設語系不帶前綴（規格未採用） |
 | 2026-12-02 | 用 `global.d.ts` 讓 TypeScript 檢查文案 key（以 `zh-TW.json` 為準） | 打錯或漏掉 key 時 `tsc` 直接報錯，減少漏翻 | 不做型別檢查，靠人工比對 |
+| 2026-12-02 | 主色 `#6366F1` 不用於一般大小的文字；小字改用強調色 `#22D3EE` 或較亮的靛藍 `#818CF8`（`primary-soft`）；主要 CTA 用規格的漸層底 + 深色 19px 粗體字 | 實測對比：`#6366F1` 在背景上只有 4.19、白字在主色上 4.47，都未達 AA 一般文字 4.5；19px 粗體屬 AA「大字」，門檻 3:1 | 改用較亮的主色（偏離規格色碼）；或 CTA 改純色按鈕 |
+| 2026-12-02 | 網站只做深色主題，不跟隨系統的淺色 / 深色設定 | 規格 §6 只定義深色配色 | 另外設計淺色版本 |
+| 2026-12-02 | Noto Sans TC 設 `preload: false`，透過 next/font 自架並依 unicode-range 分片 | 中文字體檔很大（全部分片約 4.8 MB）；瀏覽器只會下載頁面實際用到的字，避免拖慢首次載入 | 只用系統內建中文字體（不同裝置字形不一） |
+| 2026-12-02 | Footer 標語暫用「把需求說清楚，交給技術實現。」 | 取自規格 §6 對 Logo 的描述；正式標語仍是待確認事項 | — |
 | 2026-12-02 | 不使用實驗性的 `global-not-found`；不帶語系、且含「.」的不存在網址（例如 `/abc.txt`）顯示 Next.js 預設的英文 404 | 這類網址很少見；`global-not-found` 仍是實驗性功能，需開 experimental 旗標 | 開啟 `experimental.globalNotFound` 做一個品牌版全域 404 |
